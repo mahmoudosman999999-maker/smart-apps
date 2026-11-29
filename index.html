@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART APPS - App Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">SMART <span>APPS</span></div>
+
+        <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html" onclick="navigateToPage('home'); return false;">Home</a>
+            <a href="?page=apps" onclick="navigateToPage('apps'); return false;">Apps</a>
+            <a href="?page=games" onclick="navigateToPage('games'); return false;">Games</a>
+            <a href="?page=categories" onclick="navigateToPage('categories'); return false;">Categories</a>
+        </nav>
+
+        <button id="languageBtn" onclick="toggleLanguage()">
+            العربية
+        </button>
+
+        <button class="login-btn">Sign In</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Discover Your Next Favorite App</h1>
+            <p>Explore thousands of apps and games in one place.</p>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search apps and games...">
+                <button>Search</button>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2>Explore Categories</h2>
+
+            <div class="category-list">
+                <div class="category" onclick="navigateToPage('apps')">📱 Apps</div>
+                <div class="category" onclick="navigateToPage('games')">🎮 Games</div>
+                <div class="category" onclick="navigateToPage('category', 'Photography')">📷 Photography</div>
+                <div class="category" onclick="navigateToPage('category', 'Music')">🎵 Music</div>
+                <div class="category" onclick="navigateToPage('category', 'Education')">📚 Education</div>
+                <div class="category" onclick="navigateToPage('category', 'Tools')">⚙️ Tools</div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <h2>Featured Apps</h2>
+
+            <div id="searchMessage"></div>
+
+            <div class="app-list" id="appList">
+                <p>Loading apps...</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="store-sections">
+        <h2>Discover More</h2>
+
+        <div class="store-grid">
+
+            <div class="store-card" onclick="navigateToPage('popular')">
+                <div>🔥</div>
+                <h3>Popular Apps</h3>
+                <p>Most popular applications</p>
+            </div>
+
+            <div class="store-card" onclick="navigateToPage('trending')">
+                <div>🎮</div>
+                <h3>Trending Games</h3>
+                <p>Games everyone is playing</p>
+            </div>
+
+            <div class="store-card" onclick="navigateToPage('new')">
+                <div>✨</div>
+                <h3>New Releases</h3>
+                <p>Discover the latest apps</p>
+            </div>
+
+            <div class="store-card" onclick="navigateToPage('top-rated')">
+                <div>⭐</div>
+                <h3>Top Rated</h3>
+                <p>Highest rated applications</p>
+            </div>
+
+            <div class="store-card" onclick="navigateToPage('editors-choice')">
+                <div>🏆</div>
+                <h3>Editor's Choice</h3>
+                <p>Handpicked applications</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SMART APPS. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

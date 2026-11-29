@@ -1,0 +1,71 @@
+
+{
+    "apps": [
+      {
+        "id": 1,
+        "name": "Smart Browser",
+        "description": "Fast and easy browsing",
+        "category": "Tools",
+        "type": "app",
+        "version": "1.0.0",
+        "rating": 4.5,
+        "reviews": 120,
+        "icon": "🌐",
+        "downloadUrl": "https://www.google.com/",
+        "featured": true
+      },
+      {
+        "id": 2,
+        "name": "Game Center",
+        "description": "Discover exciting games",
+        "category": "Games",
+        "type": "game",
+        "version": "1.0.0",
+        "rating": 4.7,
+        "reviews": 250,
+        "icon": "🎮",
+        "downloadUrl": "https://www.google.com/",
+        "featured": true
+      },
+      {
+        "id": 3,
+        "name": "Music Player",
+        "description": "Enjoy your favorite music",
+        "category": "Music",
+        "type": "app",
+        "version": "1.0.0",
+        "rating": 4.3,
+        "reviews": 90,
+        "icon": "🎵",
+        "downloadUrl": "https://www.google.com/",
+        "featured": true
+      },
+      {
+        "id": 4,
+        "name": "Photo Editor",
+        "description": "Edit and enhance your photos",
+        "category": "Photography",
+        "type": "app",
+        "version": "1.0.0",
+        "rating": 4.6,
+        "reviews": 180,
+        "icon": "📷",
+        "downloadUrl": "https://www.google.com/",
+        "featured": false
+      },
+      {
+        "id": 5,
+        "name": "Learning Hub",
+        "description": "Explore educational content",
+        "category": "Education",
+        "type": "app",
+        "version": "1.0.0",
+        "rating": 4.8,
+        "reviews": 320,
+        "icon": "📚",
+        "downloadUrl": "https://www.google.com/",
+        "featured": false
+      }
+    ]
+  }
+  

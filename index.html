@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SMART APPS - Discover and download PC software, mobile apps, and games.">
     <title>SMART APPS - App Store</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,22 +12,25 @@
     <header class="header">
         <div class="logo">SMART <span>APPS</span></div>
 
-        <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation" onclick="toggleMenu()">
             ☰
         </button>
 
-        <nav id="mainNav">
-            <a href="index.html" onclick="navigateToPage('home'); return false;">Home</a>
-            <a href="?page=apps" onclick="navigateToPage('apps'); return false;">Apps</a>
-            <a href="?page=games" onclick="navigateToPage('games'); return false;">Games</a>
+        <nav id="mainNav" aria-label="Main Navigation">
+            <a href="?page=home" onclick="navigateToPage('home'); return false;">Home</a>
+            <a href="?page=pc-software" onclick="navigateToPage('pc-software'); return false;">PC Software</a>
+            <a href="?page=mobile-apps" onclick="navigateToPage('mobile-apps'); return false;">Mobile Apps</a>
+            <a href="?page=pc-games" onclick="navigateToPage('pc-games'); return false;">PC Games</a>
+            <a href="?page=mobile-games" onclick="navigateToPage('mobile-games'); return false;">Mobile Games</a>
             <a href="?page=categories" onclick="navigateToPage('categories'); return false;">Categories</a>
+            <a href="?page=favorites" onclick="navigateToPage('favorites'); return false;">Favorites</a>
         </nav>
 
-        <button id="languageBtn" onclick="toggleLanguage()">
-            العربية
-        </button>
-
-        <button class="login-btn">Sign In</button>
+        <div class="header-actions">
+            <button type="button" id="languageBtn" onclick="toggleLanguage()">العربية</button>
+            <button type="button" id="themeBtn" aria-label="Toggle theme" onclick="toggleTheme()">🌙</button>
+            <button type="button" class="login-btn" id="loginBtn" onclick="openAuthModal('login')">Sign In</button>
+        </div>
     </header>
 
     <main>
@@ -36,8 +39,69 @@
             <p>Explore thousands of apps and games in one place.</p>
 
             <div class="search-box">
-                <input type="text" placeholder="Search apps and games...">
-                <button>Search</button>
+                <input type="text" id="searchInput" placeholder="Search apps and games..." aria-label="Search apps and games">
+                <button type="button" id="searchButton">Search</button>
+            </div>
+        </section>
+
+        <section class="main-store-categories">
+            <h2 id="storeSectionsTitle">Browse Store Sections</h2>
+
+            <div class="category-list">
+                <div class="category" data-section-key="pcSoftware" onclick="navigateToPage('pc-software')">
+                    <img src="assets/images/pc-software.jpg" alt="PC Software">
+                    <span>PC Software</span>
+                </div>
+
+                <div class="category" data-section-key="mobileApps" onclick="navigateToPage('mobile-apps')">
+                    <img src="assets/images/mobile-apps.jpg" alt="Mobile Apps">
+                    <span>Mobile Apps</span>
+                </div>
+
+                <div class="category" data-section-key="pcGames" onclick="navigateToPage('pc-games')">
+                    <img src="assets/images/pc-games.jpg" alt="PC Games">
+                    <span>PC Games</span>
+                </div>
+
+                <div class="category" data-section-key="mobileGames" onclick="navigateToPage('mobile-games')">
+                    <img src="assets/images/mobile-games.jpg" alt="Mobile Games">
+                    <span>Mobile Games</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <div class="featured-header">
+                <h2 id="featuredTitle">Featured Apps</h2>
+
+                <div class="filter-toolbar" id="filterToolbar" aria-label="Filter and sort apps">
+                    <select id="typeFilter" aria-label="Filter by type" onchange="renderApps()">
+                        <option value="all">All Types</option>
+                        <option value="app">Apps</option>
+                        <option value="game">Games</option>
+                    </select>
+
+                    <select id="platformFilter" aria-label="Filter by platform" onchange="renderApps()">
+                        <option value="all">All Platforms</option>
+                        <option value="windows">Windows</option>
+                        <option value="android">Android</option>
+                    </select>
+
+                    <select id="sortSelect" aria-label="Sort apps" onchange="renderApps()">
+                        <option value="default">Default Order</option>
+                        <option value="rating">Top Rated</option>
+                        <option value="reviews">Most Reviewed</option>
+                        <option value="newest">Newest</option>
+                    </select>
+
+                    <button type="button" class="reset-btn" id="resetFiltersBtn" onclick="resetFilters()">Reset</button>
+                </div>
+            </div>
+
+            <div id="searchMessage" role="status" aria-live="polite"></div>
+
+            <div class="app-list" id="appList">
+                <p>Loading apps...</p>
             </div>
         </section>
 
@@ -45,65 +109,117 @@
             <h2>Explore Categories</h2>
 
             <div class="category-list">
-                <div class="category" onclick="navigateToPage('apps')">📱 Apps</div>
-                <div class="category" onclick="navigateToPage('games')">🎮 Games</div>
-                <div class="category" onclick="navigateToPage('category', 'Photography')">📷 Photography</div>
-                <div class="category" onclick="navigateToPage('category', 'Music')">🎵 Music</div>
-                <div class="category" onclick="navigateToPage('category', 'Education')">📚 Education</div>
-                <div class="category" onclick="navigateToPage('category', 'Tools')">⚙️ Tools</div>
+                <div class="category" data-category-key="apps" onclick="navigateToPage('apps')">
+                    <img src="assets/images/apps.jpg" alt="Apps">
+                    <span>Apps</span>
+                </div>
+
+                <div class="category" data-category-key="games" onclick="navigateToPage('games')">
+                    <img src="assets/images/games.jpg" alt="Games">
+                    <span>Games</span>
+                </div>
+
+                <div class="category" data-category-key="photography" onclick="navigateToPage('category', 'Photography')">
+                    <img src="assets/images/photography.jpg" alt="Photography">
+                    <span>Photography</span>
+                </div>
+
+                <div class="category" data-category-key="music" onclick="navigateToPage('category', 'Music')">
+                    <img src="assets/images/music.jpg" alt="Music">
+                    <span>Music</span>
+                </div>
+
+                <div class="category" data-category-key="education" onclick="navigateToPage('category', 'Education')">
+                    <img src="assets/images/education.jpg" alt="Education">
+                    <span>Education</span>
+                </div>
+
+                <div class="category" data-category-key="tools" onclick="navigateToPage('category', 'Tools')">
+                    <img src="assets/images/tools.jpg" alt="Tools">
+                    <span>Tools</span>
+                </div>
             </div>
         </section>
 
-        <section class="featured">
-            <h2>Featured Apps</h2>
+        <section class="store-sections">
+            <h2>Discover More</h2>
 
-            <div id="searchMessage"></div>
+            <div class="store-grid">
+                <div class="store-card" onclick="navigateToPage('popular')">
+                    <div aria-hidden="true">🔥</div>
+                    <h3>Popular Apps</h3>
+                    <p>Most popular applications</p>
+                </div>
 
-            <div class="app-list" id="appList">
-                <p>Loading apps...</p>
+                <div class="store-card" onclick="navigateToPage('trending')">
+                    <div aria-hidden="true">🎮</div>
+                    <h3>Trending Games</h3>
+                    <p>Games everyone is playing</p>
+                </div>
+
+                <div class="store-card" onclick="navigateToPage('new')">
+                    <div aria-hidden="true">✨</div>
+                    <h3>New Releases</h3>
+                    <p>Discover the latest apps</p>
+                </div>
+
+                <div class="store-card" onclick="navigateToPage('top-rated')">
+                    <div aria-hidden="true">⭐</div>
+                    <h3>Top Rated</h3>
+                    <p>Highest rated applications</p>
+                </div>
+
+                <div class="store-card" onclick="navigateToPage('editors-choice')">
+                    <div aria-hidden="true">🏆</div>
+                    <h3>Editor's Choice</h3>
+                    <p>Handpicked applications</p>
+                </div>
             </div>
         </section>
     </main>
 
-    <section class="store-sections">
-        <h2>Discover More</h2>
+    <!-- Auth Modal -->
+    <div class="modal-backdrop" id="authModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="authCloseBtn" aria-label="Close modal" onclick="closeAuthModal()">✕</button>
 
-        <div class="store-grid">
-
-            <div class="store-card" onclick="navigateToPage('popular')">
-                <div>🔥</div>
-                <h3>Popular Apps</h3>
-                <p>Most popular applications</p>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">Sign In</button>
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthMode('register')">Create Account</button>
             </div>
 
-            <div class="store-card" onclick="navigateToPage('trending')">
-                <div>🎮</div>
-                <h3>Trending Games</h3>
-                <p>Games everyone is playing</p>
-            </div>
+            <h2 id="authModalTitle">Sign In</h2>
+            <p class="auth-subtitle" id="authSubtitle">Access your SMART APPS account.</p>
 
-            <div class="store-card" onclick="navigateToPage('new')">
-                <div>✨</div>
-                <h3>New Releases</h3>
-                <p>Discover the latest apps</p>
-            </div>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label for="authName" id="labelName">Full Name</label>
+                    <input type="text" id="authName" placeholder="Enter your name">
+                </div>
 
-            <div class="store-card" onclick="navigateToPage('top-rated')">
-                <div>⭐</div>
-                <h3>Top Rated</h3>
-                <p>Highest rated applications</p>
-            </div>
+                <div class="form-group">
+                    <label for="authEmail" id="labelEmail">Email</label>
+                    <input type="email" id="authEmail" required placeholder="name@example.com">
+                </div>
 
-            <div class="store-card" onclick="navigateToPage('editors-choice')">
-                <div>🏆</div>
-                <h3>Editor's Choice</h3>
-                <p>Handpicked applications</p>
-            </div>
+                <div class="form-group">
+                    <label for="authPassword" id="labelPassword">Password</label>
+                    <input type="password" id="authPassword" required minlength="6" placeholder="••••••••">
+                </div>
 
+                <div class="auth-error" id="authError" role="alert"></div>
+
+                <button type="submit" class="auth-submit" id="authSubmitBtn">Sign In</button>
+            </form>
+
+            <div class="auth-session-box" id="authSessionBox" style="display: none;">
+                <p id="sessionGreeting"></p>
+                <button type="button" class="logout-btn" id="logoutBtn" onclick="handleLogout()">Sign Out</button>
+            </div>
         </div>
-    </section>
+    </div>
 
-    <footer>
+    <footer id="footerText">
         <p>© 2026 SMART APPS. All Rights Reserved.</p>
     </footer>
 
